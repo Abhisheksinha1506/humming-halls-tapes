@@ -1,0 +1,7 @@
+exploration
+game
+horror
+indie
+browser-game
+html5-canvas
+javascript
