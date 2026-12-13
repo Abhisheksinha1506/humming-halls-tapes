@@ -31,28 +31,30 @@
     const c = cv.getContext('2d');
     c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
     const w = cv.clientWidth, h = cv.clientHeight;
+    const FX = window.FX;
     if (s.scene === 'title') {
       c.fillStyle = 'rgba(0,0,0,0.82)'; c.fillRect(0, 0, w, h);
-      c.fillStyle = '#d8cfa8'; c.font = '28px monospace'; c.textAlign = 'center';
-      c.fillText('HUMMING HALLS TAPES', w / 2, h / 2 - 60);
-      c.font = '14px monospace'; c.fillStyle = '#999';
-      c.fillText('Follow the hum. Find the tapes.', w / 2, h / 2 - 30);
-      c.fillText('WASD / arrows — move     F — flashlight     H — painkillers     B — battery', w / 2, h / 2 + 10);
-      c.fillText('Find 4 VHS tapes. Reach the exit. Do not let it catch you.', w / 2, h / 2 + 34);
-      c.fillStyle = '#e8d8a0'; c.fillText('Press ENTER to begin', w / 2, h / 2 + 80);
+      FX.panel(c, w / 2 - 260, h / 2 - 140, 520, 290, { radius: 18, fill: 'rgba(8,8,6,0.94)', border: '#d8cfa8' });
+      FX.text(c, 'HUMMING HALLS TAPES', w / 2, h / 2 - 90, 30, '#d8cfa8', { bold: true, stroke: true });
+      FX.text(c, '— follow the hum. find the tapes. —', w / 2, h / 2 - 58, 13, '#999');
+      FX.text(c, 'WASD / arrows — move     F — flashlight     H — painkillers     B — battery', w / 2, h / 2 - 18, 12, '#ccc');
+      FX.text(c, 'Find 4 VHS tapes. Reach the exit. Do not let it catch you.', w / 2, h / 2 + 6, 12, '#ccc');
+      FX.text(c, 'The forest gives way to the back halls. Something hums there.', w / 2, h / 2 + 30, 11, '#887');
+      FX.text(c, 'PRESS ENTER', w / 2, h / 2 + 92, 15, '#e8d8a0', { bold: true });
     } else if (s.scene === 'dead') {
       c.fillStyle = 'rgba(20,0,0,0.85)'; c.fillRect(0, 0, w, h);
-      c.fillStyle = '#a04040'; c.font = '30px monospace'; c.textAlign = 'center';
-      c.fillText('IT FOUND YOU', w / 2, h / 2 - 20);
-      c.fillStyle = '#ccc'; c.font = '14px monospace';
-      c.fillText('Press ENTER to try again', w / 2, h / 2 + 20);
+      FX.panel(c, w / 2 - 200, h / 2 - 80, 400, 170, { radius: 16, fill: 'rgba(20,4,4,0.95)', border: '#a04040' });
+      FX.text(c, 'IT FOUND YOU', w / 2, h / 2 - 38, 30, '#a04040', { bold: true, stroke: true });
+      FX.text(c, 'The hum follows you into the dark…', w / 2, h / 2 - 4, 12, '#999');
+      FX.text(c, 'Tapes ' + s.tapeCount + '/4 · Time ' + s.time.toFixed(0) + 's', w / 2, h / 2 + 24, 12, '#ccc');
+      FX.text(c, 'Press ENTER to try again', w / 2, h / 2 + 58, 13, '#e8d8a0', { bold: true });
     } else if (s.scene === 'win') {
       c.fillStyle = 'rgba(0,10,0,0.85)'; c.fillRect(0, 0, w, h);
-      c.fillStyle = '#80c080'; c.font = '30px monospace'; c.textAlign = 'center';
-      c.fillText('YOU ESCAPED', w / 2, h / 2 - 20);
-      c.fillStyle = '#ccc'; c.font = '14px monospace';
-      c.fillText(`Tapes ${s.stats.tapes} · Photos ${s.stats.photos} · Time ${s.time.toFixed(0)}s`, w / 2, h / 2 + 10);
-      c.fillText('Press ENTER to play again', w / 2, h / 2 + 40);
+      FX.panel(c, w / 2 - 220, h / 2 - 90, 440, 190, { radius: 16, fill: 'rgba(4,16,6,0.95)', border: '#80c080' });
+      FX.text(c, 'YOU ESCAPED', w / 2, h / 2 - 48, 30, '#80c080', { bold: true, stroke: true });
+      FX.text(c, `Tapes ${s.stats.tapes} · Photos ${s.stats.photos} · Time ${s.time.toFixed(0)}s`, w / 2, h / 2 - 8, 14, '#ccc');
+      FX.text(c, 'The hum fades behind you.', w / 2, h / 2 + 22, 12, '#999');
+      FX.text(c, 'Press ENTER to play again', w / 2, h / 2 + 56, 13, '#e8d8a0', { bold: true });
     }
   }
 
