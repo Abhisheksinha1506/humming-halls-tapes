@@ -8,8 +8,29 @@ Top-down horror: cross a dark forest, find four tapes in humming hallways and av
 
 **Play it:** https://humming-halls-tapes.vercel.app
 
-
 ![humming-halls-tapes Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/HTML)"]
+        UI["render.js, fx.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["resize, pine, paintForest, paintHalls"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Stripe, Three.js"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Features
 
