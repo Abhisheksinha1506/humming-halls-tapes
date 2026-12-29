@@ -8,6 +8,9 @@ Top-down horror: cross a dark forest, find four tapes in humming hallways and av
 
 **Play it:** https://humming-halls-tapes.vercel.app
 
+
+![humming-halls-tapes Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Flashlight with battery economy** — light reveals more of the map
